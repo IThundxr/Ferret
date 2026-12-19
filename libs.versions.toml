@@ -1,0 +1,45 @@
+[versions]
+mod-version = "1.0.0"
+
+java = "25"
+minecraft = "26.1.2"
+
+# https://neoforged.net
+mdg = "2.0.+"
+neoforge = "26.1.2.126"
+
+# https://fabricmc.net/develop
+loom = "1.19.+"
+fabric-loader = "0.20.1"
+fabric-api = "0.155.3+26.1.2"
+
+# we need to manually depend on mixin (+extras) in common
+fabric-mixin = "0.17.5+mixin.0.8.7"
+mixin-extras = "0.5.5"
+
+[libraries]
+minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
+
+mdg = { module = "net.neoforged:moddev-gradle", version.ref = "mdg" }
+fabric-loom = { module = "net.fabricmc:fabric-loom", version.ref = "loom" }
+
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+
+fabric-mixin = { module = "net.fabricmc:sponge-mixin", version.ref = "fabric-mixin" }
+mixin-extras = { module = "io.github.llamalad7:mixinextras-common", version.ref = "mixin-extras" }
+
+[bundles]
+mixin = [ "fabric-mixin", "mixin-extras" ]
+
+[plugins]
+mdg = { id = "net.neoforged.moddev" }
+fabric-loom = { id = "net.fabricmc.fabric-loom" }
+
+flywheel-gradle = { id = "net.engine-room.flywheel-gradle"}
+
+configure-base = { id = "configure-base" }
+configure-common = { id = "configure-common" }
+configure-fabric = { id = "configure-fabric" }
+configure-neoforge = { id = "configure-neoforge" }
+setup-repositories = { id = "setup-repositories" }

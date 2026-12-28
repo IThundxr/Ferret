@@ -21,7 +21,8 @@ val renderDocUiPath = providers.gradleProperty("loom.renderDocUiPath").map { Fil
 
 loom {
     mods.maybeCreate(BuildInfo.MOD_ID).apply {
-        sourceSet(sourceSets.getByName("main"))
+        sourceSet("main")
+        sourceSet("main", ":${parent!!.name}-common")
     }
 
     runs {
@@ -29,6 +30,7 @@ loom {
             jvmArguments.addAll(BuildInfo.RunConfig.JVM_ARGUMENTS)
             systemProperties.putAll(BuildInfo.RunConfig.SYSTEM_PROPERTIES)
             programArguments.addAll(BuildInfo.RunConfig.PROGRAM_ARGUMENTS)
+            environmentVars.putAll(BuildInfo.RunConfig.ENVIRONMENT_VARIABLES)
         }
 
         // If tracy is available create a run which inherits from the client run

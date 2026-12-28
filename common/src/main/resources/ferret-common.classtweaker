@@ -1,0 +1,3 @@
+classTweaker  v1  official
+
+transitive-inject-interface com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder dev/ithundxr/ferret/api/extension/pipeline/FerretBindGroupLayoutBuilderExtension

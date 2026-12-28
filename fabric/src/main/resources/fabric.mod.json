@@ -17,6 +17,7 @@
     "ferret.common.mixins.json",
     "ferret.fabric.mixins.json"
   ],
+  "accessWidener": "ferret.classtweaker",
   "depends": {
     "minecraft": "${minecraft_version}",
     "fabricloader": ">=${fabric_loader_version}",

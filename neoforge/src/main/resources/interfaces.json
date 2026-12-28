@@ -1,0 +1,5 @@
+{
+  "com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder": [
+    "dev/ithundxr/ferret/api/extension/pipeline/FerretBindGroupLayoutBuilderExtension"
+  ]
+}

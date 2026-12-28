@@ -19,7 +19,13 @@ object BuildInfo {
         )
 
         val PROGRAM_ARGUMENTS = listOf(
-            "--renderDebugLabels"
+            "--renderDebugLabels",
+            "--vulkanValidation"
+        )
+
+        val ENVIRONMENT_VARIABLES = mapOf(
+            "VK_KHRONOS_VALIDATION_VALIDATE_BEST_PRACTICES" to "true",
+            "VK_KHRONOS_VALIDATION_REPORT_FLAGS" to "error,warn,perf",
         )
     }
 }

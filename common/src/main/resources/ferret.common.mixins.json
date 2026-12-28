@@ -2,7 +2,22 @@
   "required": true,
   "package": "dev.ithundxr.ferret.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [
+  "mixinextras": {
+    "minVersion": "0.5.5"
+  },
+  "client": [
+    "blaze3d.pipeline.PipelineBuilderMixin",
+    "renderpearl.StorageBufferMarkerMixin",
+    "renderpearl.backend.opengl.GlCommandEncoderMixin",
+    "renderpearl.backend.opengl.GlPipelineRecompilerMixin",
+    "renderpearl.backend.opengl.GlProgramMixin",
+    "renderpearl.backend.vulkan.DescriptorPoolMixin",
+    "renderpearl.backend.vulkan.VulkanConstMixin",
+    "renderpearl.backend.vulkan.VulkanRenderPassMixin",
+    "renderpearl.backend.vulkan.VulkanRenderPipelineMixin",
+    "renderpearl.frontend.FrontendRenderPassMixin",
+    "renderpearl.frontend.shaders.PipelineValidatorMixin",
+    "renderpearl.pipeline.BindGroupLayoutBuilderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

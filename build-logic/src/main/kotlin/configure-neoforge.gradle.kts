@@ -12,6 +12,7 @@ neoForge {
 
     mods.maybeCreate(BuildInfo.MOD_ID).apply {
         sourceSet(sourceSets.getByName("main"))
+        sourceSet(project(":${parent!!.name}-common").sourceSets.getByName("main"))
     }
 
     runs {
@@ -21,6 +22,7 @@ neoForge {
             jvmArguments.addAll(BuildInfo.RunConfig.JVM_ARGUMENTS)
             systemProperties.putAll(BuildInfo.RunConfig.SYSTEM_PROPERTIES)
             programArguments.addAll(BuildInfo.RunConfig.PROGRAM_ARGUMENTS)
+            environment.putAll(BuildInfo.RunConfig.ENVIRONMENT_VARIABLES)
         }
 
         create("server") {

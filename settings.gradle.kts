@@ -5,26 +5,11 @@ pluginManagement {
     }
 }
 
-dependencyResolutionManagement {
-    versionCatalogs {
-        create("libs") {
-            from(files("./libs.versions.toml"))
-        }
-    }
-}
-
 rootProject.name = "ferret"
 
+for (platform in listOf("common", "fabric", "neoforge")) {
+    include(platform)
+    project(":$platform").name = "${rootProject.name}-$platform"
+}
+
 includeBuild("build-logic")
-
-rootDir.listFiles()
-    .filter { it.isDirectory }
-    .filter { it != rootDir }
-    .filter { it.name != "buildSrc" && it.name != "build-logic" }
-    .filter { it.resolve("build.gradle").exists() || it.resolve("build.gradle.kts").exists() }
-    .forEach {
-        val projectName = ":${rootProject.name}-${it.toRelativeString(rootDir)}"
-
-        include(projectName)
-        project(projectName).projectDir = it 
-    }

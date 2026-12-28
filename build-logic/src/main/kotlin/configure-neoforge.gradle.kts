@@ -1,5 +1,4 @@
-import dev.ithundxr.ferret.gradle.Constants
-import dev.ithundxr.ferret.gradle.getExt
+import dev.ithundxr.ferret.gradle.BuildInfo
 import dev.ithundxr.ferret.gradle.versionOf
 import net.neoforged.moddevgradle.internal.utils.StringUtils
 
@@ -8,14 +7,11 @@ plugins {
     id("consume-common")
 }
 
-val modId = getExt("mod_id")
-val modName = getExt("mod_name")
-
 neoForge {
     version = versionOf("neoforge")
     validateAccessTransformers = true
 
-    mods.maybeCreate(modId).apply {
+    mods.maybeCreate(BuildInfo.MOD_ID).apply {
         sourceSet(sourceSets.getByName("main"))
     }
 
@@ -23,9 +19,9 @@ neoForge {
         create("client") {
             client()
 
-            jvmArguments.addAll(Constants.JVM_ARGUMENTS)
-            systemProperties.putAll(Constants.SYSTEM_PROPERTIES)
-            programArguments.addAll(Constants.PROGRAM_ARGUMENTS)
+            jvmArguments.addAll(BuildInfo.RunConfig.JVM_ARGUMENTS)
+            systemProperties.putAll(BuildInfo.RunConfig.SYSTEM_PROPERTIES)
+            programArguments.addAll(BuildInfo.RunConfig.PROGRAM_ARGUMENTS)
         }
 
         create("server") {
@@ -34,12 +30,15 @@ neoForge {
             programArguments.add("--nogui")
         }
 
+        // These runs should be generic gradle runs however that isn't possible until
+        // https://github.com/neoforged/ModDevGradle/pull/360 gets merged.
         configureEach {
-            ideName = "$modName NeoForge ${StringUtils.capitalize(name)} ($path)"
-            ideFolderName = "NeoForge"
-
             systemProperty("forge.logging.markers", "")
             systemProperty("forge.logging.console.level", "debug")
+            
+            // Standardized naming for runs & separate folder
+            ideName = "${BuildInfo.MOD_NAME} NeoForge ${StringUtils.capitalize(name)} ($path)"
+            ideFolderName = "NeoForge"
         }
     }
 }

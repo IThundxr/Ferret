@@ -4,6 +4,10 @@ plugins {
     alias(libs.plugins.setup.repositories)
 }
 
+loom {
+    accessWidenerPath.set(file("src/main/resources/ferret.classtweaker"))
+}
+
 dependencies {
     implementation(libs.fabric.loader)
     api(libs.fabric.api)

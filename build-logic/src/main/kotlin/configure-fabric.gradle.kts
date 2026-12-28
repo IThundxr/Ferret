@@ -1,5 +1,4 @@
-import dev.ithundxr.ferret.gradle.Constants
-import dev.ithundxr.ferret.gradle.getExt
+import dev.ithundxr.ferret.gradle.BuildInfo
 import dev.ithundxr.ferret.gradle.libraryOf
 import net.fabricmc.loom.task.RenderDocRunTask
 import net.fabricmc.loom.task.RenderDocRunUITask
@@ -11,26 +10,29 @@ plugins {
     id("consume-common")
 }
 
-val modId = getExt("mod_id")
-val modName = getExt("mod_name")
+// Dependencies
+dependencies {
+    minecraft(libraryOf("minecraft"))
+}
 
-
+// Few helper props for sharing basic configuration between projects (such as tracy/renderdoc support)
 val tracyCapturePath = providers.gradleProperty("loom.tracyCapturePath").map { File(it) }
 val renderDocCliPath = providers.gradleProperty("loom.renderDocCliPath").map { File(it) }
 val renderDocUiPath = providers.gradleProperty("loom.renderDocUiPath").map { File(it) }
 
 loom {
-    mods.maybeCreate(modId).apply {
+    mods.maybeCreate(BuildInfo.MOD_ID).apply {
         sourceSet(sourceSets.getByName("main"))
     }
 
     runs {
         named("client") {
-            jvmArguments.addAll(Constants.JVM_ARGUMENTS)
-            systemProperties.putAll(Constants.SYSTEM_PROPERTIES)
-            programArguments.addAll(Constants.PROGRAM_ARGUMENTS)
+            jvmArguments.addAll(BuildInfo.RunConfig.JVM_ARGUMENTS)
+            systemProperties.putAll(BuildInfo.RunConfig.SYSTEM_PROPERTIES)
+            programArguments.addAll(BuildInfo.RunConfig.PROGRAM_ARGUMENTS)
         }
 
+        // If tracy is available create a run which inherits from the client run
         if (tracyCapturePath.isPresent) {
             create("clientTracy") {
                 inherit(getByName("client"))
@@ -43,12 +45,14 @@ loom {
             generateRunConfig = true
             preferGradleTask = true
 
-            displayName = "$modName Fabric ${Strings.capitalizeCamelCaseName(name)}"
+            // Standardized naming for runs & separate folder
+            displayName = "${BuildInfo.MOD_NAME} Fabric ${Strings.capitalizeCamelCaseName(name)}"
             ideConfigFolder = "Fabric"
         }
     }
 }
 
+// Setup paths for tracy/renderdoc
 tasks {
     if (tracyCapturePath.isPresent) {
         named<RunGameTask>("runClientTracy").configure {
@@ -70,8 +74,4 @@ tasks {
             renderDocExecutable.set(renderDocUiPath.get())
         }
     }
-}
-
-dependencies {
-    minecraft(libraryOf("minecraft"))
 }

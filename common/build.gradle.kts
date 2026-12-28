@@ -4,6 +4,10 @@ plugins {
     alias(libs.plugins.setup.repositories)
 }
 
+loom {
+    accessWidenerPath.set(file("src/main/resources/ferret-common.classtweaker"))
+}
+
 dependencies {
     compileOnly(libs.bundles.mixin)
     annotationProcessor(libs.mixin.extras)

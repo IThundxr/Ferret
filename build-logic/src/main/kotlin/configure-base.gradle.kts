@@ -1,18 +1,12 @@
-import dev.ithundxr.ferret.gradle.getProperty
+import dev.ithundxr.ferret.gradle.BuildInfo
 import dev.ithundxr.ferret.gradle.versionOf
-import org.gradle.kotlin.dsl.support.uppercaseFirstChar
 
 plugins {
     java
     `maven-publish`
 }
 
-val modId = parent!!.name
-val modName = modId.uppercaseFirstChar()
-val modVersion = versionOf("mod-version")
-
-ext["mod_id"] = modId
-ext["mod_name"] = modName
+val modVersion = BuildInfo.MOD_VERSION
 
 // Only return the first 2 components of the minecraft version, ignoring the hotfix component
 val artifactMinecraftVersion = versionOf("minecraft")
@@ -20,21 +14,18 @@ val artifactMinecraftVersion = versionOf("minecraft")
     .take(2)
     .joinToString(".")
 
-group = "dev.ithundxr.${modId}"
+group = BuildInfo.GROUP
 version = "${modVersion}+mc${artifactMinecraftVersion}"
 
-// TODO - Move elsewhere
-val authors = "IThundxr"
 tasks.processResources {
-    fun prop(name: String) = Pair(name, getProperty(name))
     fun versionProp(name: String) = Pair("${name}_version", versionOf(name))
 
     val properties = mapOf(
-        "mod_id" to modId,
-        "mod_name" to modName,
+        "mod_id" to BuildInfo.MOD_ID,
+        "mod_name" to BuildInfo.MOD_NAME,
         "mod_version" to modVersion,
-        "mod_authors" to authors,
-        "mod_authors_json" to authors.formatForJson(),
+        "mod_authors" to BuildInfo.AUTHORS.joinToString(", "),
+        "mod_authors_json" to BuildInfo.AUTHORS.formatForJson(),
         versionProp("minecraft"),
         versionProp("fabric_api"),
         versionProp("fabric_loader"),
@@ -50,7 +41,7 @@ tasks.processResources {
 }
 
 tasks.withType<Jar> {
-    from(rootProject.file("LICENSE.md"))
+    from(rootProject.file("LICENSE"))
 }
 
 java {
@@ -66,7 +57,6 @@ publishing {
     publications {
         create<MavenPublication>("mavenJava") {
             from(components.getByName("java"))
-            suppressAllPomMetadataWarnings()
         }
     }
 }
@@ -76,4 +66,4 @@ publishing {
 // instead, the placeholder is expected to be in a string, like this: ["${placeholder}"]
 // this takes a string in the format 'a, b, c' and adds quotes, so the end result will be like this: a", "b", "c
 // when filled into the placeholder, you get a valid list: ["a", "b", "c"]
-fun String.formatForJson(): String = split(", ").joinToString("\", \"")
+fun List<String>.formatForJson(): String = joinToString("\", \"")

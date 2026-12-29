@@ -7,7 +7,6 @@ import net.fabricmc.loom.util.Strings
 
 plugins {
     id("net.fabricmc.fabric-loom")
-    id("consume-common")
 }
 
 // Dependencies

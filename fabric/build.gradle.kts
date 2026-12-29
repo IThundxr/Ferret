@@ -9,6 +9,8 @@ loom {
 }
 
 dependencies {
+    implementation(project(":${parent!!.name}-common"))
+    
     implementation(libs.fabric.loader)
     api(libs.fabric.api)
 }

@@ -4,7 +4,6 @@ import net.neoforged.moddevgradle.internal.utils.StringUtils
 
 plugins {
     id("net.neoforged.moddev")
-    id("consume-common")
 }
 
 neoForge {

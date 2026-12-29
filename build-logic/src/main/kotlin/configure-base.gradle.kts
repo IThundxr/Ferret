@@ -40,25 +40,9 @@ tasks.processResources {
     }
 }
 
-tasks.withType<Jar> {
-    from(rootProject.file("LICENSE"))
-}
-
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(versionOf("java"))
     withSourcesJar()
-}
-
-publishing {
-    repositories {
-        mavenLocal()
-    }
-
-    publications {
-        create<MavenPublication>("mavenJava") {
-            from(components.getByName("java"))
-        }
-    }
 }
 
 // trick to sneak multiple entries into a single placeholder in a JSON file.
